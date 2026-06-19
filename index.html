@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Manja — Roadmap de Projetos</title>
+<style>
+  :root {
+    --o1:#7A2200; --o2:#C43D00; --o3:#F25D07; --o4:#FF8040; --o5:#FFAA7A;
+    --red:#F20505; --red-light:#FF4040;
+    --white:#FFFFFF;
+    --ink:#1A0A00; --ink2:#3D1F0A; --ink3:#7A5540; --ink4:#B8967A;
+    --bg:#FFF8F4; --surface:#FFFFFF; --border:#F0DDD0;
+    --green:#1A7A3A; --amber:#C98700; --violet:#6C5CE7; --blue:#2B82C9;
+    --r:14px; --r-sm:9px;
+    --sh:0 2px 12px rgba(242,93,7,.10);
+    --sh-h:0 6px 24px rgba(242,93,7,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+
+  /* HEADER */
+  .header{background:linear-gradient(135deg,var(--ink) 0%,var(--o2) 60%,var(--o3) 100%);padding:32px 40px 28px;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(242,93,7,.35) 0%,transparent 65%)}
+  .header-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:18px}
+  .logo-dot{width:44px;height:44px;background:var(--o3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:#fff;letter-spacing:-1px;flex-shrink:0}
+  .header-text h1{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+  .header-text p{font-size:13px;color:rgba(255,255,255,.65);margin-top:2px}
+  .header-pills{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;letter-spacing:.3px}
+  .pill.orange{background:var(--o3);border-color:var(--o3)}
+  .updated{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.2px}
+
+  /* TABS */
+  .tabs-wrap{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .tabs{max-width:1100px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:14px 18px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .18s;display:flex;align-items:center;gap:6px;user-select:none}
+  .tab:hover{color:var(--o3)}
+  .tab.active{color:var(--o3);border-bottom-color:var(--o3)}
+  .tab-count{background:var(--bg);border:1px solid var(--border);color:var(--ink3);font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
+  .tab.active .tab-count{background:rgba(242,93,7,.1);border-color:rgba(242,93,7,.25);color:var(--o3)}
+
+  /* MAIN */
+  .main{max-width:1100px;margin:0 auto;padding:32px 24px 64px}
+
+  /* SECTION TITLE */
+  .sec-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+
+  /* OVERVIEW GRID */
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:40px}
+  .brand-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden}
+  .brand-card:hover{box-shadow:var(--sh-h);border-color:rgba(242,93,7,.3);transform:translateY(-1px)}
+  .brand-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--o3),var(--red))}
+  .brand-name{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.3px}
+  .brand-phase{font-size:11px;color:var(--ink3);margin-bottom:14px}
+  .progress-bar-wrap{background:var(--bg);border-radius:6px;height:6px;margin-bottom:10px;overflow:hidden}
+  .progress-bar{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--o3),var(--red));transition:width .4s}
+  .progress-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--ink4);margin-bottom:14px}
+  .status-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+  .chip.done{background:rgba(26,122,58,.1);color:var(--green)}
+  .chip.active{background:rgba(242,93,7,.1);color:var(--o3)}
+  .chip.next{background:rgba(176,150,122,.1);color:var(--ink3)}
+  .chip.blocked{background:rgba(201,135,0,.1);color:var(--amber)}
+  .chip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+  .chip.done .chip-dot{background:var(--green)}
+  .chip.active .chip-dot{background:var(--o3);box-shadow:0 0 0 2px rgba(242,93,7,.3)}
+  .chip.next .chip-dot{background:var(--ink4)}
+  .chip.blocked .chip-dot{background:var(--amber)}
+  .card-arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ink4);font-size:16px}
+
+  /* BRAND PAGE */
+  .brand-header{background:linear-gradient(135deg,var(--ink) 0%,var(--o2) 100%);border-radius:var(--r);padding:24px 28px;margin-bottom:28px;position:relative;overflow:hidden}
+  .brand-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(242,93,7,.3) 0%,transparent 60%)}
+  .brand-header-inner{position:relative;z-index:1;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+  .brand-initial{width:52px;height:52px;background:var(--o3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0}
+  .brand-header-text h2{font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px}
+  .brand-header-text p{font-size:13px;color:rgba(255,255,255,.6);margin-top:3px}
+  .brand-header-stats{margin-left:auto;display:flex;gap:20px;align-items:center}
+  .stat-box{text-align:center}
+  .stat-num{font-size:24px;font-weight:900;color:#fff}
+  .stat-lbl{font-size:10px;color:rgba(255,255,255,.5);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+
+  /* NEXT HIGHLIGHT */
+  .next-highlight{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--o3);border-radius:var(--r-sm);padding:14px 18px;margin-bottom:28px}
+  .next-highlight-title{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--o3);margin-bottom:8px}
+  .next-items{display:flex;gap:8px;flex-wrap:wrap}
+  .next-item{background:rgba(242,93,7,.07);border:1px solid rgba(242,93,7,.2);color:var(--ink2);font-size:12px;font-weight:600;padding:5px 10px;border-radius:6px}
+
+  /* ROADMAP TIMELINE */
+  .roadmap{display:flex;flex-direction:column;gap:0}
+  .phase-block{margin-bottom:8px}
+  .phase-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-sm);cursor:pointer;user-select:none;transition:background .15s}
+  .phase-header:hover{background:rgba(242,93,7,.04)}
+  .phase-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+  .phase-done .phase-icon{background:rgba(26,122,58,.12);color:var(--green)}
+  .phase-active .phase-icon{background:rgba(242,93,7,.12);color:var(--o3)}
+  .phase-next .phase-icon{background:var(--bg);color:var(--ink4)}
+  .phase-title{font-size:14px;font-weight:700;color:var(--ink);flex:1}
+  .phase-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:.4px}
+  .phase-done .phase-badge{background:rgba(26,122,58,.1);color:var(--green)}
+  .phase-active .phase-badge{background:rgba(242,93,7,.1);color:var(--o3)}
+  .phase-next .phase-badge{background:var(--bg);color:var(--ink4);border:1px solid var(--border)}
+  .phase-toggle{color:var(--ink4);font-size:12px;transition:transform .2s;flex-shrink:0}
+  .phase-toggle.open{transform:rotate(90deg)}
+  .phase-items{padding:0 16px 12px 60px;display:flex;flex-direction:column;gap:6px}
+  .task-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--ink2);padding:6px 10px;border-radius:6px}
+  .task-item:hover{background:var(--bg)}
+  .task-check{width:16px;height:16px;border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:9px}
+  .phase-done .task-check{background:rgba(26,122,58,.15);color:var(--green)}
+  .phase-active .task-check{background:rgba(242,93,7,.1);border:1.5px solid var(--o3);color:var(--o3)}
+  .phase-next .task-check{background:var(--bg);border:1.5px solid var(--border)}
+
+  /* DIVIDER BETWEEN PHASES */
+  .phase-connector{width:2px;height:16px;background:var(--border);margin-left:31px}
+
+  /* INSIGHT CARD */
+  .insight{border-radius:var(--r-sm);padding:14px 16px;margin-top:24px;display:flex;gap:12px;align-items:flex-start}
+  .insight.green{background:rgba(26,122,58,.07);border:1px solid rgba(26,122,58,.18)}
+  .insight.amber{background:rgba(201,135,0,.07);border:1px solid rgba(201,135,0,.18)}
+  .insight.orange{background:rgba(242,93,7,.07);border:1px solid rgba(242,93,7,.2)}
+  .insight-icon{font-size:18px;flex-shrink:0}
+  .insight-body{font-size:13px;color:var(--ink2);line-height:1.5}
+  .insight-body strong{font-weight:700;color:var(--ink)}
+
+  /* LEGEND */
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3)}
+  .legend-dot{width:8px;height:8px;border-radius:50%}
+
+  /* FOOTER */
+  .footer{text-align:center;padding:32px;font-size:12px;color:var(--ink4);border-top:1px solid var(--border);margin-top:40px}
+  .footer span{color:var(--o3);font-weight:700}
+
+  /* RESPONSIVE */
+  @media(max-width:700px){
+    .header{padding:20px 16px}
+    .main{padding:20px 12px 48px}
+    .overview-grid{grid-template-columns:1fr}
+    .brand-header-stats{display:none}
+    .tabs .tab{padding:12px 12px;font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const DATA = {
+  updated: 'Jun 2025',
+  brands: [
+    {
+      id: 'adapa',
+      name: 'ADAPA',
+      segment: 'Stand by — Captação',
+      insight: { type: 'orange', icon: '📦', text: '<strong>Rebrand de embalagens e captação</strong> são as frentes ativas agora. Próximo passo crítico: fechar estratégia de marketing e comercial para dar tração.' },
+      done: ['MOU', 'Shooting', 'Onboarding Comercial — atuando manutenção'],
+      active: ['Captação', 'Rebrand Embalagens'],
+      next: ['Estratégia Marketing', 'Estratégia Comercial', 'Comercial — Prospecção']
+    },
+    {
+      id: 'mun',
+      name: 'MUN',
+      segment: 'Aceleração Comercial',
+      insight: { type: 'amber', icon: '⚡', text: '<strong>Início de jornada.</strong> Onboarding feito, mas estratégia comercial e plano de resultados ainda precisam ser construídos. Momento de definir o caminho.' },
+      done: ['Onboarding Comercial — atuando prospecção'],
+      active: [],
+      next: ['Desenvolver Estratégia Comercial', 'Plano de Resultados Comercial']
+    },
+    {
+      id: 'tucum',
+      name: 'TUCUM',
+      segment: 'Reestruturação & Aceleração',
+      insight: { type: 'green', icon: '🌿', text: '<strong>Marca mais avançada do portfólio.</strong> Base sólida construída (MOU, planejamento, site, design system). Agora é momento de execução: campanha Xingu, mercado B2B e jornada exportadora Paris 2026.' },
+      done: ['MOU', 'Planejamento Estratégico', 'Plano de MKT', 'Design System', 'Novo Site/Loja'],
+      active: ['Contrato Social — inclusão CNAE e mudança de sócios', 'Pedido Heineken — produtos e aporte/investimento', 'Ajustes/Correções site/loja', 'Estrutura e Rotina de Gestão Interna', 'Campanha Xingu / Internacionalização da marca'],
+      next: ['Jornada MKT — Cronograma', 'Nova Jornada do Cliente', 'Comercial — Onboarding Estratégia B2B', 'Tucum — Jornada Exportadora Paris 2026', 'Ativação Casa Tucum']
+    },
+    {
+      id: 'baru',
+      name: 'BARU',
+      segment: 'Estruturação & Go-to-Market',
+      insight: { type: 'amber', icon: '🌱', text: '<strong>Fase de estruturação regulatória e jurídica.</strong> Contrato e BP em andamento. Próximos passos são intensos: CNPJ, MAPA/Anvisa, logística, branding e exportação.' },
+      done: ['NDA', 'Plano de Negócio'],
+      active: ['Contrato Comercial', 'Comercial — Pesquisa de Mercado', 'Financeiro — BP'],
+      next: ['Contábil/Fiscal — Enquadramento', 'Jurídico — CNPJ INPI', 'Regulatório — Registros MAPA/Anvisa', 'Comercial — Go To MKT', 'Operação — Logística', 'MKT — Marca, Branding, Materiais, Site e Redes Sociais', 'Linha de Produtos — Superfood SKU 2', 'Certificações — FASE 2', 'Exportação — FASE 2']
+    },
+    {
+      id: 'guaranja',
+      name: 'GUARANJÁ',
+      segment: 'Estruturação & Go-to-Market',
+      insight: { type: 'amber', icon: '🟠', text: '<strong>Entrando na jornada.</strong> Plano de negócio feito, NDA e contrato em andamento. Caminho longo pela frente: estrutura legal, regulatório, branding e mercado.' },
+      done: ['Plano de Negócio'],
+      active: ['NDA', 'Contrato Comercial', 'Financeiro — BP'],
+      next: ['Comercial — Pesquisa de Mercado', 'Contábil/Fiscal — Enquadramento', 'Jurídico — CNPJ INPI', 'Regulatório — Registros MAPA/Anvisa', 'Comercial — Go To MKT', 'Operação — Logística', 'MKT — Marca, Branding, Materiais, Site e Redes Sociais', 'Captação', 'Certificações — FASE 2', 'Exportação — FASE 2']
+    },
+    {
+      id: 'veganpharma',
+      name: 'VEGAN PHARMA',
+      segment: 'Transformação Digital & MKT',
+      insight: { type: 'orange', icon: '🔬', text: '<strong>Rebranding e novo sistema Fagron em andamento.</strong> Após aprovação, próxima onda é intensa: implantação do sistema, jornadas, novo site e lançamento da comunidade gamificada.' },
+      done: ['MOU', 'Discovery Jornadas', 'Discovery Collabs', 'Planejamento Estratégico — Jornadas e Collab'],
+      active: ['MKT — Rebranding', 'Novo Sistema — Fagron Tech Demonstração', 'Projeto e Materiais — Jornadas e Collab'],
+      next: ['Novo Sistema — Implantação', 'Jornadas e Collab — Implantação', 'MKT — Novo Site/Loja', 'Estratégia Marketing', 'Estratégia Comercial', 'Lançamento Comunidade — Gamificação']
+    },
+    {
+      id: 'abrario',
+      name: 'ABRARIO',
+      segment: 'Reestruturação & Sistemas',
+      insight: { type: 'green', icon: '🏗️', text: '<strong>Reestruturação profunda em andamento.</strong> Societária, financeiro, processos e 2 novos sistemas (RD Station + D9) em paralelo. Próximo: treinamento, planejamento estratégico e rebranding.' },
+      done: ['Discovery Jornadas', 'Discovery Collabs', 'Planejamento Estratégico — Jornadas e Collab', 'Novo Financeiro'],
+      active: ['Mudanças Estrutura Societária', 'Processos e Rotina de Gestão', 'Processos e Rotina Financeiro — Custo Fixo e Margens', 'Novo Sistema Jornada IA — RD Station', 'Novo Sistema Negócio/CRM — D9'],
+      next: ['Implantação e Treinamento — Novas Jornadas', 'Planejamento Estratégico', 'MKT — Rebranding, Materiais, Site e Redes Sociais']
+    }
+  ]
+};
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function pct(done, active, next) {
+  const total = done + active + next;
+  if (total === 0) return 0;
+  return Math.round((done + active * 0.5) / total * 100);
+}
+
+function phaseBlock(cls, label, icon, tasks, defaultOpen) {
+  if (tasks.length === 0) return '';
+  const id = 'phase_' + Math.random().toString(36).slice(2);
+  const checkMark = cls === 'phase-done' ? '✓' : cls === 'phase-active' ? '●' : '';
+  return `
+    <div class="phase-block ${cls}" id="${id}_wrap">
+      <div class="phase-header" onclick="togglePhase('${id}')">
+        <div class="phase-icon">${icon}</div>
+        <div class="phase-title">${label}</div>
+        <span class="phase-badge">${tasks.length} ${tasks.length === 1 ? 'item' : 'itens'}</span>
+        <span class="phase-toggle ${defaultOpen ? 'open' : ''}" id="${id}_arrow">▶</span>
+      </div>
+      <div class="phase-items" id="${id}_items" style="display:${defaultOpen ? 'flex' : 'none'}">
+        ${tasks.map(t => `
+          <div class="task-item">
+            <div class="task-check">${checkMark}</div>
+            <span>${t}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function togglePhase(id) {
+  const items = document.getElementById(id + '_items');
+  const arrow = document.getElementById(id + '_arrow');
+  const open = items.style.display !== 'none';
+  items.style.display = open ? 'none' : 'flex';
+  arrow.classList.toggle('open', !open);
+}
+
+// ─── VIEW: OVERVIEW ──────────────────────────────────────────────────────────
+function viewOverview() {
+  const legend = `
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#1A7A3A"></div>Concluído</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#F25D07"></div>Em andamento</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B8967A"></div>Próximo</div>
+    </div>
+  `;
+
+  const cards = DATA.brands.map(b => {
+    const d = b.done.length, a = b.active.length, n = b.next.length;
+    const p = pct(d, a, n);
+    const total = d + a + n;
+    const activeLabel = a > 0 ? b.active[0] + (a > 1 ? ` +${a-1}` : '') : '—';
+    return `
+      <div class="brand-card" onclick="go('${b.id}')">
+        <div class="brand-name">${b.name}</div>
+        <div class="brand-phase">${b.segment}</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:${p}%"></div></div>
+        <div class="progress-labels"><span>${p}% concluído</span><span>${total} entregas</span></div>
+        <div class="status-chips">
+          <div class="chip done"><div class="chip-dot"></div>${d} feito${d !== 1 ? 's' : ''}</div>
+          ${a > 0 ? `<div class="chip active"><div class="chip-dot"></div>${a} ativo${a !== 1 ? 's' : ''}</div>` : ''}
+          ${n > 0 ? `<div class="chip next"><div class="chip-dot"></div>${n} próximo${n !== 1 ? 's' : ''}</div>` : ''}
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="sec-title">Portfólio de Projetos</div>
+    ${legend}
+    <div class="overview-grid">${cards}</div>
+  `;
+}
+
+// ─── VIEW: BRAND ─────────────────────────────────────────────────────────────
+function viewBrand(id) {
+  const b = DATA.brands.find(x => x.id === id);
+  if (!b) return '<p>Projeto não encontrado.</p>';
+  const d = b.done.length, a = b.active.length, n = b.next.length;
+  const p = pct(d, a, n);
+  const initial = b.name.slice(0, 2);
+
+  const nextPreview = b.next.slice(0, 3);
+
+  const insightClass = b.insight.type === 'green' ? 'green' : b.insight.type === 'amber' ? 'amber' : 'orange';
+
+  return `
+    <div class="brand-header">
+      <div class="brand-header-inner">
+        <div class="brand-initial">${initial}</div>
+        <div class="brand-header-text">
+          <h2>${b.name}</h2>
+          <p>${b.segment}</p>
+        </div>
+        <div class="brand-header-stats">
+          <div class="stat-box"><div class="stat-num">${d}</div><div class="stat-lbl">Feitos</div></div>
+          <div class="stat-box"><div class="stat-num">${a}</div><div class="stat-lbl">Ativos</div></div>
+          <div class="stat-box"><div class="stat-num">${n}</div><div class="stat-lbl">Próximos</div></div>
+          <div class="stat-box"><div class="stat-num">${p}%</div><div class="stat-lbl">Progresso</div></div>
+        </div>
+      </div>
+    </div>
+
+    ${nextPreview.length > 0 ? `
+    <div class="next-highlight">
+      <div class="next-highlight-title">⚡ Próximos na fila</div>
+      <div class="next-items">
+        ${nextPreview.map(t => `<div class="next-item">${t}</div>`).join('')}
+        ${n > 3 ? `<div class="next-item" style="color:var(--ink4)">+${n - 3} mais</div>` : ''}
+      </div>
+    </div>
+    ` : ''}
+
+    <div class="roadmap">
+      ${b.done.length > 0 ? phaseBlock('phase-done', 'Concluído', '✅', b.done, false) : ''}
+      ${b.done.length > 0 && b.active.length > 0 ? '<div class="phase-connector"></div>' : ''}
+      ${b.active.length > 0 ? phaseBlock('phase-active', 'Em Andamento', '🔄', b.active, true) : ''}
+      ${b.active.length > 0 && b.next.length > 0 ? '<div class="phase-connector"></div>' : ''}
+      ${b.next.length > 0 ? phaseBlock('phase-next', 'Próximos Passos', '⏳', b.next, true) : ''}
+    </div>
+
+    <div class="insight ${insightClass}">
+      <div class="insight-icon">${b.insight.icon}</div>
+      <div class="insight-body">${b.insight.text}</div>
+    </div>
+  `;
+}
+
+// ─── TABS CONFIG ─────────────────────────────────────────────────────────────
+const TABS = [
+  { id: 'overview', label: 'Visão Geral', count: DATA.brands.length },
+  ...DATA.brands.map(b => ({
+    id: b.id,
+    label: b.name,
+    count: b.active.length,
+    countTitle: 'ativos'
+  }))
+];
+
+let currentTab = 'overview';
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function render() {
+  const tabsHtml = TABS.map(t => `
+    <div class="tab ${currentTab === t.id ? 'active' : ''}" onclick="go('${t.id}')">
+      ${t.label}
+      ${t.count > 0 ? `<span class="tab-count">${t.count}</span>` : ''}
+    </div>
+  `).join('');
+
+  let viewHtml;
+  if (currentTab === 'overview') {
+    viewHtml = viewOverview();
+  } else {
+    viewHtml = viewBrand(currentTab);
+  }
+
+  document.getElementById('app').innerHTML = `
+    <div class="header">
+      <div class="header-inner">
+        <div class="logo-dot">MJ</div>
+        <div class="header-text">
+          <h1>Manja — Roadmap de Projetos</h1>
+          <p>Aceleradora de negócios de impacto</p>
+        </div>
+        <div class="header-pills">
+          <span class="pill orange">${DATA.brands.length} marcas</span>
+          <span class="pill">${DATA.brands.reduce((s,b)=>s+b.active.length,0)} frentes ativas</span>
+          <span class="updated">Atualizado em ${DATA.updated}</span>
+        </div>
+      </div>
+    </div>
+    <div class="tabs-wrap"><div class="tabs">${tabsHtml}</div></div>
+    <div class="main">${viewHtml}</div>
+    <div class="footer">Manja Aceleradora · <span>Roadmap Interno</span> · ${DATA.updated}</div>
+  `;
+}
+
+function go(tab) {
+  currentTab = tab;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+render();
+</script>
+</body>
+</html>
